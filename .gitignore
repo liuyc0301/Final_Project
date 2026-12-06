@@ -1,0 +1,13 @@
+# 編譯產生的執行檔與目的檔
+*.exe
+*.o
+*.out
+*.txt
+inventory
+checker.c
+
+# IDE 設定與暫存檔（Code::Blocks / VS Code）
+*.cbp
+*.depend
+*.layout
+.vscode/
