@@ -22,10 +22,13 @@ int main(){
             else if(res == -1){
                 printf("ERR FILE_OPEN\n" );
             }
+            else {
+                printf("IMPORT wrong" );
+            }
         }
         else if(strcmp(buf , "PRICE") == 0){
             int pri;
-            scanf("%149s %d" , buf , &pri);
+            scanf("%15s %d" , buf , &pri);
             int res = price( buf , pri , store);
             if(res == 0){
                 printf("OK PRICE %s %d\n" , buf , pri);
@@ -33,21 +36,73 @@ int main(){
             else if(res == -1){
                 printf("ERR NO_PRODUCT\n" );
             }
+            else {
+                printf("PRICE wrong" );
+            }
         }
         else if(strcmp(buf , "PROMO") == 0){
             int n,p;
             char a[16],b[16];
-            scanf("%s %d %s %d" , a , &n , b , &p);
+            scanf("%15s %d %15s %d" , a , &n , b , &p);
             int res = promo( a , n , b , p , store);
             if(res == 0){
                 printf("OK PROMO\n");
             }
+            else {
+                printf("PROMO wrong" );
+            }
         }
-        /*else if(strcmp(buf , "PROMO") == 0){
-            int a,n,b,p;
-            scanf("%d %d %d %d" , &a , &n , &b , &p);
-            promo();
-        }*/
+        else if(strcmp(buf , "CART") == 0){
+            scanf("%15s" , buf);
+            int res = cart_create(buf , store);
+            if(res == 0){
+                printf("OK CART %s\n" , buf);
+            }
+            else if(res == -1){
+                printf("cid is exist\n" );
+            }
+            else {
+                printf("CART wrong" );
+            }
+        }
+        else if(strcmp(buf , "ADD") == 0){
+            int qty;
+            char cid[16] , pid[16];
+            scanf("%15s %15s %d" , cid , pid , &qty);
+            int res = cart_add(cid , pid , qty , store);
+            if(res == 0){
+                printf("OK ADD %s %s %d\n" , cid , pid , qty);
+            }
+            else if(res == -1){
+                printf("ERR NO_CART\n" );
+            }
+            else if(res == -2){
+                printf("ERR NO_PRODUCT\n" );
+            }
+            else {
+                printf("ADD wrong" );
+            }
+        }
+        else if(strcmp(buf , "CHECKOUT") == 0){
+            char cid[16];
+            scanf("%15s" , cid );
+            int res = cart_checkout(cid , buf , store);
+            if(res == 0){
+                //printf("OK ADD %s %s %d\n" , cid , pid , qty);
+            }
+            else if(res == -1){
+                printf("ERR NO_CART\n" );
+            }
+            else if(res == -2){
+                printf("ERR NO_PRICE\n" );
+            }
+            else if(res == -3){
+                printf("ERR INSUFFICIENT %s\n" , buf );
+            }
+            else {
+                printf("CHECKOUT wrong" );
+            }
+        }
     }
     return 0;
 }
