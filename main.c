@@ -44,13 +44,8 @@ int main(){
             int n,p;
             char a[16],b[16];
             scanf("%15s %d %15s %d" , a , &n , b , &p);
-            int res = promo( a , n , b , p , store);
-            if(res == 0){
-                printf("OK PROMO\n");
-            }
-            else {
-                printf("PROMO wrong" );
-            }
+            set_promo(a, n, b, p, store);
+            printf("OK PROMO\n");
         }
         else if(strcmp(buf , "CART") == 0){
             scanf("%15s" , buf);
@@ -69,7 +64,7 @@ int main(){
             int qty;
             char cid[16] , pid[16];
             scanf("%15s %15s %d" , cid , pid , &qty);
-            int res = cart_add(cid , pid , qty , store);
+            int res = cart_add(cid , pid , &qty , store);
             if(res == 0){
                 printf("OK ADD %s %s %d\n" , cid , pid , qty);
             }
@@ -88,7 +83,6 @@ int main(){
             scanf("%15s" , cid );
             int res = cart_checkout(cid , buf , store);
             if(res == 0){
-                //printf("OK ADD %s %s %d\n" , cid , pid , qty);
             }
             else if(res == -1){
                 printf("ERR NO_CART\n" );
@@ -103,6 +97,46 @@ int main(){
                 printf("CHECKOUT wrong" );
             }
         }
+        else if(strcmp(buf , "QUERY") == 0){
+            scanf("%15s" , buf);
+            int res = product_query(buf , store);
+            if(res == -1){
+                printf("ERR NO_PRODUCT\n" );
+            }
+        }
+        else if(strcmp(buf , "REPORT") == 0){
+            report( store );
+        }
+        else if(strcmp(buf , "SAVE") == 0){
+            scanf("%149s" , buf );
+            int res = save(buf , store );
+            if(res == -1){
+                printf("ERR FILE_OPEN\n");
+            }
+            else if(res == 0){
+                printf("OK SAVE\n");
+            }
+        }
+        else if(strcmp(buf , "LOAD") == 0){
+            scanf("%149s" , buf );
+            int res = load(buf , store );
+            if(res == -1){
+                printf("ERR FILE_OPEN\n");
+            }
+            else if(res == 0){
+                printf("OK LOAD\n");
+            }
+        }
+        else if(strcmp(buf , "QUIT") == 0){
+            printf("BYE\n");
+            quit(store);
+            free(store);
+            return 0;
+        }
+        else{
+            printf("something wrong\n");
+        }
     }
+    free(store);
     return 0;
 }
